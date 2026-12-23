@@ -1,0 +1,20 @@
+{
+  "id": "/",
+  "name": "Iran 18·19 — Private Messenger",
+  "short_name": "18·19",
+  "description": "Iran 18·19؛ پیام‌رسان خصوصی با الهام از یادمان ۱۸ و ۱۹ دی",
+  "lang": "fa",
+  "dir": "rtl",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "any",
+  "background_color": "#07111f",
+  "theme_color": "#07111f",
+  "categories": ["social", "communication"],
+  "icons": [
+    { "src": "/assets/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/assets/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}

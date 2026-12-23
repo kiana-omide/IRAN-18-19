@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#07111f">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="18·19">
+  <meta name="description" content="Iran 18·19 — پیام‌رسان خصوصی و دعوت‌محور">
+  <meta name="color-scheme" content="dark">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" href="/assets/brand-mark.png" type="image/png">
+  <link rel="apple-touch-icon" href="/assets/brand-mark.png">
+  <link rel="stylesheet" href="/style.css">
+  <title>18·19 — پیام‌رسان خصوصی</title>
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+
+  <main id="auth" class="auth-shell">
+    <section class="auth-showcase">
+      <div class="showcase-top"><img src="/assets/brand-mark.png" alt="نماد ۱۸·۱۹" class="brand-symbol"><span>IRAN / PRIVATE NETWORK</span></div>
+      <div class="showcase-copy">
+        <p class="eyebrow">A QUIETER KIND OF CONNECTION</p>
+        <h1>ارتباط،<br><span>با معنا.</span></h1>
+        <p>یک فضای خصوصی برای گفت‌وگو، اشتراک لحظه‌ها و ساختن ارتباط‌های واقعی.</p>
+      </div>
+      <div class="showcase-foot"><span class="tiny-orb"></span><span>دعوت‌محور · فارسی · چنددستگاهی</span><span class="showcase-date">18·19</span></div>
+    </section>
+
+    <section class="auth-panel-wrap">
+      <div class="auth-panel glass-panel">
+        <div class="auth-mobile-brand"><img src="/assets/brand-mark.png" alt="نماد ۱۸·۱۹"><span>18·19</span></div>
+        <div class="auth-heading"><p class="eyebrow">WELCOME BACK</p><h2 id="auth-title">خوش برگشتی</h2><p id="auth-subtitle" class="muted">وارد فضای گفت‌وگوی خودت شو.</p></div>
+        <div class="auth-switch" role="tablist" aria-label="نوع ورود">
+          <button class="auth-tab active" data-mode="login" role="tab" aria-selected="true">ورود</button>
+          <button class="auth-tab" data-mode="register" role="tab" aria-selected="false">ساخت حساب</button>
+          <span class="switch-orb"></span>
+        </div>
+        <form id="auth-form" class="auth-form">
+          <label id="display-name-label" class="field hidden"><span>نام نمایشی</span><input name="displayName" maxlength="48" autocomplete="name" placeholder="دوست داری چه اسمی نمایش داده بشه؟"></label>
+          <label class="field"><span>نام کاربری</span><div class="input-shell"><span class="input-prefix">@</span><input name="username" minlength="3" maxlength="24" autocomplete="username" required placeholder="مثلاً emad_01" autocapitalize="none" spellcheck="false"></div><small>۳ تا ۲۴ حرف انگلیسی، عدد یا زیرخط</small></label>
+          <label class="field"><span>رمز عبور</span><div class="input-shell"><input name="password" type="password" minlength="10" maxlength="72" autocomplete="current-password" required placeholder="رمز عبور حساب"><button class="password-toggle" type="button" id="toggle-password" aria-label="نمایش رمز عبور">◉</button></div><small id="password-hint">حداقل ۱۰ کاراکتر</small></label>
+          <label id="invite-label" class="field hidden"><span>کد دعوت</span><div class="input-shell"><span class="input-prefix">✳</span><input name="invite" autocomplete="off" placeholder="کد یک‌بارمصرف دعوت"></div></label>
+          <button class="primary-btn" type="submit" id="auth-submit"><span>ورود به حساب</span><span class="btn-arrow">←</span></button>
+          <p id="auth-error" class="form-error" role="alert"></p>
+        </form>
+        <div class="auth-bottom"><span>عضویت با دعوت‌نامه انجام می‌شود.</span><button id="open-admin" class="text-link" type="button">درگاه مدیریت</button></div>
+      </div>
+      <p class="auth-legal">18·19 <span>•</span> یک شبکه کوچک، با احترام به حریم خصوصی</p>
+    </section>
+  </main>
+
+  <main id="app" class="app-shell hidden">
+    <aside class="sidebar glass-panel" id="sidebar">
+      <header class="brand-row">
+        <div class="brand-lockup"><img src="/assets/brand-mark.png" alt=""><div><strong>18·19</strong><small>IRAN MESSENGER</small></div></div>
+        <button id="new-chat" class="round-action" title="گفت‌وگوی جدید" aria-label="گفت‌وگوی جدید">＋</button>
+      </header>
+      <div class="sidebar-search"><span>⌕</span><input id="search-user" placeholder="جست‌وجوی افراد و گفت‌وگوها" autocomplete="off"><kbd>⌘ K</kbd></div>
+      <div id="search-results" class="search-results hidden"></div>
+      <nav class="primary-nav" aria-label="بخش‌های اصلی">
+        <span class="nav-morph-pill" aria-hidden="true"></span>
+        <button class="nav-item active" data-page="chats"><span class="nav-ico">◫</span><span>گفت‌وگوها</span><span class="nav-count" id="total-unread"></span></button>
+        <button class="nav-item" data-page="contacts"><span class="nav-ico">♧</span><span>مخاطبین</span></button>
+        <button class="nav-item" data-page="saved"><span class="nav-ico">◇</span><span>ذخیره‌شده‌ها</span></button>
+        <button class="nav-item" data-page="settings"><span class="nav-ico">⚙</span><span>تنظیمات</span></button>
+      </nav>
+      <div class="list-heading"><span id="list-title">پیام‌های اخیر</span><button id="list-filter" class="quiet-btn">همه⌄</button></div>
+      <div id="chat-list" class="chat-list"></div>
+      <footer class="profile-footer">
+        <div class="profile-avatar" id="my-avatar">E</div>
+        <div class="profile-text"><strong id="my-name">کاربر</strong><small><span class="online-dot"></span> حساب شخصی</small></div>
+        <button id="profile-settings" class="quiet-icon" title="پروفایل">⚙</button>
+        <button id="logout" class="quiet-icon" title="خروج">⇥</button>
+      </footer>
+      <nav class="mobile-nav sidebar-mobile-nav" aria-label="پیمایش موبایل">
+        <span class="nav-morph-pill" aria-hidden="true"></span>
+        <button class="mobile-nav-item active" data-page="chats"><span>◫</span><small>پیام‌ها</small></button>
+        <button class="mobile-nav-item" data-page="contacts"><span>♧</span><small>مخاطبین</small></button>
+        <button class="mobile-nav-item" data-page="saved"><span>◇</span><small>ذخیره‌ها</small></button>
+        <button class="mobile-nav-item" data-page="settings"><span>⚙</span><small>تنظیمات</small></button>
+      </nav>
+    </aside>
+
+    <section class="main-stage">
+      <header class="topbar glass-panel">
+        <div class="topbar-left"><button id="mobile-back" class="quiet-icon mobile-only" aria-label="بازگشت">‹</button><div><p class="eyebrow" id="section-eyebrow">YOUR PRIVATE SPACE</p><h1 id="section-title">گفت‌وگوها</h1></div></div>
+        <div class="topbar-actions"><div class="connection-state"><span class="online-dot"></span><span id="connection-label">اتصال برقرار است</span></div><button id="create-collection" class="topbar-btn" title="ساخت گروه یا کانال">＋ <span>ساخت فضا</span></button><button id="user-menu" class="profile-mini"> <span id="mini-avatar">E</span> <span id="mini-name">حساب من</span>⌄</button></div>
+      </header>
+
+      <section id="chat-page" class="page-view chat-layout">
+        <div id="empty-state" class="empty-state">
+          <div class="empty-visual"><div class="empty-ring ring-a"></div><div class="empty-ring ring-b"></div><img src="/assets/brand-mark.png" alt="نشان ۱۸·۱۹"></div>
+          <p class="eyebrow">A SPACE OF YOUR OWN</p><h2>گفت‌وگو از اینجا شروع می‌شود</h2><p>یک گفت‌وگو را انتخاب کن یا با جست‌وجوی نام کاربری، ارتباط تازه‌ای بساز.</p>
+          <button id="empty-new-chat" class="secondary-btn">شروع گفت‌وگوی تازه <span>←</span></button>
+        </div>
+        <div id="chat-view" class="chat-view hidden">
+          <header class="chat-header">
+            <div class="chat-peer"><div id="peer-avatar" class="peer-avatar">?</div><div><strong id="peer-name">کاربر</strong><small id="peer-status">گفت‌وگوی خصوصی</small></div></div>
+            <div class="chat-actions"><button id="chat-search-toggle" class="round-action subtle" title="جست‌وجو در پیام‌ها">⌕</button><button id="chat-pin" class="round-action subtle" title="سنجاق گفت‌وگو">⌖</button><button id="chat-menu-toggle" class="round-action subtle" title="بیشتر">⋯</button></div>
+            <div id="chat-menu" class="floating-menu hidden"><button data-chat-action="pin">سنجاق / برداشتن سنجاق</button><button data-chat-action="mute">بی‌صدا / باصدا</button><button data-chat-action="archive">بایگانی</button></div>
+          </header>
+          <div id="chat-search-box" class="chat-search-box hidden"><input id="message-search" placeholder="جست‌وجو در پیام‌های همین گفت‌وگو..."><button id="close-chat-search">×</button></div>
+          <div id="pinned-message" class="pinned-message hidden"></div>
+          <div id="messages" class="messages" aria-live="polite"></div>
+          <div id="typing-indicator" class="typing-indicator hidden">در حال نوشتن<span></span><span></span><span></span></div>
+          <div id="reply-bar" class="reply-bar hidden"><div><small>پاسخ به</small><strong id="reply-text"></strong></div><button id="cancel-reply">×</button></div>
+          <form id="send-form" class="composer">
+            <label class="attach-control" title="پیوست فایل"><input id="file-input" type="file" accept="image/jpeg,image/png,image/webp,image/gif,video/mp4,video/webm,video/quicktime,audio/mpeg,audio/mp4,audio/ogg,audio/webm,audio/wav,application/pdf" hidden><span>＋</span></label>
+            <button type="button" id="emoji-toggle" class="emoji-control" title="واکنش و شکلک">☺</button>
+            <input id="message-input" maxlength="4000" placeholder="پیامت رو اینجا بنویس..." autocomplete="off">
+            <div id="emoji-picker" class="emoji-picker hidden"><button type="button">😀</button><button type="button">❤️</button><button type="button">😂</button><button type="button">🔥</button><button type="button">👍</button><button type="button">✨</button><button type="button">🙏</button><button type="button">🌱</button></div>
+            <button class="send-btn" type="submit" aria-label="ارسال پیام"><span>ارسال</span><b>↑</b></button>
+          </form>
+          <div class="composer-hint"><span>Enter برای ارسال</span><span id="file-hint">عکس، ویدئو، صدا یا PDF · حداکثر ۲۵MB</span></div>
+        </div>
+      </section>
+
+      <section id="contacts-page" class="page-view directory-page hidden">
+        <div class="section-intro"><div><p class="eyebrow">PEOPLE</p><h2>آدم‌های این شبکه</h2><p>با نام کاربری جست‌وجو کن و گفت‌وگوی خصوصی بساز.</p></div><div class="section-badge">دعوت‌محور <span>✳</span></div></div>
+        <div class="directory-search"><span>⌕</span><input id="contact-search" placeholder="نام یا نام کاربری را بنویس..."></div>
+        <div id="contact-results" class="contact-grid"><div class="directory-empty">برای پیدا کردن افراد، حداقل دو حرف بنویس.</div></div>
+      </section>
+
+      <section id="saved-page" class="page-view directory-page hidden">
+        <div class="section-intro"><div><p class="eyebrow">PERSONAL ARCHIVE</p><h2>ذخیره‌شده‌های من</h2><p>یادداشت‌ها و چیزهایی که می‌خواهی بعداً به آن‌ها برگردی.</p></div><div class="section-badge">فقط برای تو <span>◇</span></div></div>
+        <div class="saved-card"><div class="saved-icon">◇</div><div><strong>فضای شخصی ذخیره‌سازی</strong><p>پیام، لینک یا فایل را اینجا برای خودت بفرست.</p></div><button id="open-saved" class="secondary-btn">باز کردن <span>←</span></button></div>
+      </section>
+
+      <section id="settings-page" class="page-view directory-page hidden">
+        <div class="section-intro"><div><p class="eyebrow">PREFERENCES</p><h2>تنظیمات حساب</h2><p>اطلاعات نمایشی و ظاهر محیط را مدیریت کن.</p></div></div>
+        <form id="profile-form" class="settings-card"><div class="settings-heading"><div class="profile-avatar large" id="settings-avatar">E</div><div><strong id="settings-username">@username</strong><small>پروفایل شخصی</small></div></div>
+          <label class="field"><span>نام نمایشی</span><input id="settings-display-name" maxlength="48" placeholder="نامی که دیگران می‌بینند"></label>
+          <label class="field"><span>درباره من</span><textarea id="settings-bio" maxlength="160" rows="3" placeholder="چند کلمه درباره خودت..."></textarea></label>
+          <label class="field"><span>رنگ آواتار</span><select id="settings-avatar-color"><option value="blue">آبی یخی</option><option value="violet">بنفش</option><option value="teal">فیروزه‌ای</option><option value="amber">کهربایی</option><option value="rose">رز</option></select></label>
+          <button class="primary-btn" type="submit">ذخیره تغییرات <span class="btn-arrow">✓</span></button>
+        </form>
+        <div class="settings-note"><span>ⓘ</span><p>حریم خصوصی: این نسخه از HTTPS، نشست امن و کنترل دسترسی گفتگوها استفاده می‌کند؛ اما هنوز رمزنگاری سرتاسری (E2EE) ندارد. پیام‌ها روی سرور ذخیره می‌شوند.</p></div>
+        <p class="brand-note">IRAN 18·19 <span>—</span> یادمان ۱۸ و ۱۹ دی</p>
+      </section>
+
+      <nav class="mobile-nav glass-panel" aria-label="پیمایش موبایل">
+        <span class="nav-morph-pill" aria-hidden="true"></span>
+        <button class="mobile-nav-item active" data-page="chats"><span>◫</span><small>پیام‌ها</small></button>
+        <button class="mobile-nav-item" data-page="contacts"><span>♧</span><small>مخاطبین</small></button>
+        <button class="mobile-nav-item" data-page="saved"><span>◇</span><small>ذخیره‌ها</small></button>
+        <button class="mobile-nav-item" data-page="settings"><span>⚙</span><small>تنظیمات</small></button>
+      </nav>
+    </section>
+  </main>
+
+  <main id="admin-login" class="admin-auth-shell hidden">
+    <section class="admin-auth-card glass-panel"><button id="back-auth" class="back-link">← بازگشت به برنامه</button><div class="admin-emblem"><img src="/assets/brand-mark.png" alt=""></div><p class="eyebrow">CONTROL CENTER / 18·19</p><h1>مرکز فرماندهی</h1><p class="muted">ورود مدیریت مستقل از حساب پیام‌رسان انجام می‌شود.</p>
+      <form id="admin-login-form" class="auth-form"><label class="field"><span>شناسه مدیریت</span><input name="username" required autocomplete="username" placeholder="شناسه اختصاصی"></label><label class="field"><span>رمز مدیریت</span><input name="password" type="password" required autocomplete="current-password" placeholder="رمز جداگانه مدیریت"></label><button class="primary-btn" type="submit">ورود به پنل <span class="btn-arrow">←</span></button><p id="admin-login-error" class="form-error" role="alert"></p></form>
+      <p class="security-caption">دسترسی مالک اصلی از متغیرهای محرمانه سرور کنترل می‌شود.</p>
+    </section>
+  </main>
+
+  <main id="admin-app" class="admin-shell hidden">
+    <aside class="admin-sidebar glass-panel"><div class="brand-lockup"><img src="/assets/brand-mark.png" alt=""><div><strong>18·19</strong><small>CONTROL CENTER</small></div></div><div class="admin-person"><span class="admin-person-icon">⌘</span><div><strong id="admin-name">مدیر</strong><small id="admin-role-label">مالک اصلی</small></div></div>
+      <nav class="admin-nav"><button class="admin-nav-item active" data-admin-page="dashboard">▦ <span>نمای کلی</span></button><button class="admin-nav-item" data-admin-page="users">♙ <span>کاربران</span></button><button class="admin-nav-item" data-admin-page="invites">✳ <span>دعوت‌نامه‌ها</span></button><button class="admin-nav-item" data-admin-page="messages">◉ <span>نظارت پیام‌ها</span></button><button class="admin-nav-item" data-admin-page="staff">♧ <span>تیم مدیریت</span></button><button class="admin-nav-item" data-admin-page="audit">≡ <span>گزارش فعالیت</span></button></nav>
+      <div class="admin-sidebar-bottom"><span class="secure-indicator">● محیط مدیریتی جداگانه</span><button id="admin-logout" class="logout-admin">خروج از پنل ⇥</button></div>
+    </aside>
+    <section class="admin-content"><header class="admin-topbar"><div><p class="eyebrow">IRAN 18·19 / ADMIN</p><h1 id="admin-page-title">نمای کلی</h1></div><span class="owner-chip"><span></span> اتصال مدیریت فعال</span></header><div id="admin-page-content" class="admin-page-content"></div></section>
+  </main>
+
+  <dialog id="create-dialog" class="app-dialog glass-panel"><form id="create-form" class="dialog-inner"><button class="dialog-close" type="button" data-close-dialog>×</button><p class="eyebrow">START SOMETHING</p><h2>ساخت فضای جدید</h2><div class="choice-row"><label><input type="radio" name="space-type" value="group" checked><span>گروه</span></label><label><input type="radio" name="space-type" value="channel"><span>کانال</span></label></div><label class="field"><span>نام فضا</span><input name="title" maxlength="80" required placeholder="مثلاً گروه دوستان"></label><label class="field"><span>نام کاربری اعضا</span><textarea name="usernames" rows="3" required placeholder="با ویرگول جدا کن؛ مثلاً ali, sara_01"></textarea><small>در این نسخه باید اعضا از قبل حساب ساخته باشند.</small></label><button class="primary-btn" type="submit">ساخت فضا <span class="btn-arrow">＋</span></button><p id="create-error" class="form-error"></p></form></dialog>
+
+  <dialog id="invite-dialog" class="app-dialog glass-panel"><div class="dialog-inner"><button class="dialog-close" type="button" data-close-dialog>×</button><p class="eyebrow">INVITE ONLY</p><h2>دعوت کاربر جدید</h2><p class="muted">کد دعوت یک‌بارمصرف برای عضو جدید ایجاد کن.</p><label class="field"><span>اعتبار کد</span><select id="invite-days"><option value="1">۱ روز</option><option value="3">۳ روز</option><option value="7" selected>۷ روز</option><option value="14">۱۴ روز</option><option value="30">۳۰ روز</option></select></label><button id="generate-invite" class="primary-btn">ساخت کد دعوت <span class="btn-arrow">✳</span></button><code id="invite-code" class="invite-code hidden"></code><button id="copy-invite" class="secondary-btn full hidden">کپی کد</button></div></dialog>
+
+  <dialog id="staff-edit-dialog" class="app-dialog glass-panel"><form id="staff-edit-form" class="dialog-inner"><button class="dialog-close" type="button" data-close-dialog>×</button><p class="eyebrow">ACCESS CONTROL</p><h2>تنظیم سطح دسترسی</h2><input id="staff-edit-id" type="hidden"><div class="permission-grid"><label class="permission-item"><input type="checkbox" name="permissions" value="dashboard"><span>نمای کلی</span></label><label class="permission-item"><input type="checkbox" name="permissions" value="users"><span>کاربران</span></label><label class="permission-item"><input type="checkbox" name="permissions" value="invites"><span>دعوت‌نامه‌ها</span></label><label class="permission-item"><input type="checkbox" name="permissions" value="messages"><span>نظارت پیام‌ها</span></label><label class="permission-item"><input type="checkbox" name="permissions" value="audit"><span>گزارش فعالیت</span></label></div><button class="primary-btn" type="submit">ذخیره دسترسی‌ها <span class="btn-arrow">✓</span></button></form></dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>
